@@ -1,0 +1,39 @@
+# ---- Secrets ----
+.env
+.env.*
+!.env.example
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# ---- Virtual environments ----
+myenv/
+venv/
+.venv/
+env/
+
+# ---- Large datasets (download / rebuild locally, see readme) ----
+dblp.xml.gz
+dblp.xml
+*.jsonl
+
+# ---- Databases & vector store ----
+chroma_db/
+*.db
+*.sqlite3
+
+# ---- Logs, run state, generated outputs ----
+*.log
+data/arxiv_harvest_state.json
+embed_checkpoint.txt
+metrics_report.json
+metrics_report.txt
+
+# ---- Editor / OS ----
+.vscode/
+.idea/
+.DS_Store
