@@ -7,6 +7,26 @@ It uses the DBLP dataset and combines two things:
 - **RAG** (ChromaDB + Ollama embeddings) to find papers by meaning
 - **Knowledge graph** (Neo4j) to look up authors, venues and paper details
 
+## Demo
+
+Demo video coming soon.
+
+## Screenshots
+
+**Searching for papers**
+
+![Searching for papers](screenshots/01_semantic_search.png)
+
+**Scheduling a paper to read**
+
+![Scheduling a paper to read](screenshots/02_schedule_reading.png)
+
+**Looking up an author**
+
+![Looking up an author](screenshots/03_author_profile.png)
+
+More example questions with their answers and tool calls are in [docs/examples](docs/examples/).
+
 ## How it works
 
 You type a question in the web page or the terminal. An OpenAI model reads it and decides which tool to call. The tools live in three MCP servers:
@@ -28,7 +48,10 @@ mcp_host/      connects the servers to the LLM
 calendar_api/  small FastAPI + SQLite calendar
 web_app/       the web page
 shared/        config, logging, LLM backend
-scripts/       DOI backfill and arXiv harvest
+scripts/       DOI backfill, arXiv harvest, demo runner
+tests/         unit tests and an evaluation script
+docs/          example outputs and design notes
+screenshots/   images of the app
 ```
 
 ## Setup
@@ -89,6 +112,15 @@ Some things to try:
 - `who is Ashish Vaswani?`
 - `summarize the first paper`
 - `schedule it for tomorrow at 6pm`
+
+## Tests
+
+```bash
+pip install pytest
+pytest tests/test_enrichment.py
+```
+
+These run offline. `tests/eval_system.py` is a bigger check that needs the whole app running.
 
 ## Notes
 

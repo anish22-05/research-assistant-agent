@@ -1,0 +1,223 @@
+{
+  "meta": {
+    "generated_at": "2026-12-15 16:20",
+    "model": "gpt-4o-mini",
+    "servers": 3,
+    "tools": 12,
+    "startup_seconds": 8.9
+  },
+  "examples": [
+    {
+      "id": "semantic_search",
+      "title": "Semantic search (RAG over ChromaDB)",
+      "about": "Vector search over 500K embedded DBLP papers.",
+      "query": "Find papers about graph neural networks for recommendation systems",
+      "seconds": 11.7,
+      "tool_calls": [
+        {
+          "tool": "rag__search_papers",
+          "args": {
+            "query": "graph neural networks for recommendation systems",
+            "limit": 5
+          },
+          "seconds": 2.04,
+          "result": "Serach Results for: 'graph neural networks for recommendation systems'\nFound 5 papers\n==================================================\n\n1.**Rule-Guided Graph Neural Networks for Recommender Systems.**\nYear: 2020\n Conference: ISWC (1)\n Relevance: 0.873\nID: conf/semweb/LyuLHH20\n\n2.**Graph Neural Network Recommendation Method Based on User Behavior.**\nYear: 2022\n Conference: AISS\n Relevance: 0.839\nID: conf/aiss/HeZZWL22\n\n3.**Graph-based Recommendation using Graph Neural Networks.**\nYear: 2022\n Conference: ICMLA\n Relevance: 0.827\nID: conf/icmla/DossenaIP22\n\n4.**Product Recommendation System Using Graph Neural Network.**\nYear: 2023\n Conference: MoMLeT+DS\n Relevance: 0.816\nID: conf/momlet/LavrykK23\n\n5.**A Graph Neural Network for Cross-domain Recommendation Based on Transfer and Inter-domain Contrastiv**\nYear: 2023\n Conference: KSEM (3)\n Relevance: 0.811\nID: conf/ksem/MuYFL23"
+        }
+      ],
+      "answer": "Here are some papers related to graph neural networks for recommendation systems:\n\n1. **Rule-Guided Graph Neural Networks for Recommender Systems**  \n   - Year: 2020  \n   - Conference: ISWC  \n   - ID: [conf/semweb/LyuLHH20](https://dblp.org/rec/conf/semweb/LyuLHH20)\n\n2. **Graph Neural Network Recommendation Method Based on User Behavior**  \n   - Year: 2022  \n   - Conference: AISS  \n   - ID: [conf/aiss/HeZZWL22](https://dblp.org/rec/conf/aiss/HeZZWL22)\n\n3. **Graph-based Recommendation using Graph Neural Networks**  \n   - Year: 2022  \n   - Conference: ICMLA  \n   - ID: [conf/icmla/DossenaIP22](https://dblp.org/rec/conf/icmla/DossenaIP22)\n\n4. **Product Recommendation System Using Graph Neural Network**  \n   - Year: 2023  \n   - Conference: MoMLeT+DS  \n   - ID: [conf/momlet/LavrykK23](https://dblp.org/rec/conf/momlet/LavrykK23)\n\n5. **A Graph Neural Network for Cross-domain Recommendation Based on Transfer and Inter-domain Contrastive**  \n   - Year: 2023  \n   - Conference: KSEM  \n   - ID: [conf/ksem/MuYFL23](https://dblp.org/rec/conf/ksem/MuYFL23)\n\nIf you would like more information on any specific paper or need help with something else, let me know!"
+    },
+    {
+      "id": "search_with_year",
+      "title": "Semantic search with a year filter",
+      "about": "The agent extracts the year and passes it as a metadata filter.",
+      "query": "Find papers on federated learning and privacy published in 2023",
+      "seconds": 13.9,
+      "tool_calls": [
+        {
+          "tool": "rag__search_papers",
+          "args": {
+            "query": "federated learning and privacy",
+            "year": 2023
+          },
+          "seconds": 6.18,
+          "result": "Serach Results for: 'federated learning and privacy'\nFound 5 papers\n==================================================\n\n1.**Privacy-Preserving and Reliable Distributed Federated Learning.**\nYear: 2023\n Conference: ICA3PP (1)\n Relevance: 0.791\nID: conf/ica3pp/DongZX23\n\n2.**A Federated Learning Methodology for Preserving Privacy in Healthcare Systems.**\nYear: 2023\n Conference: IBICA (2)\n Relevance: 0.786\nID: conf/ibica/SwethaS23\n\n3.**FedCMK: An Efficient Privacy-Preserving Federated Learning Framework.**\nYear: 2023\n Conference: AIS&P (1)\n Relevance: 0.782\nID: conf/aisp/LuML23\n\n4.**Local Distribution Privacy in Federated Learning.**\nYear: 2023\n Conference: IDC\n Relevance: 0.773\nID: conf/idc/StelldingerI23\n\n5.**AddShare: A Privacy-Preserving Approach for Federated Learning.**\nYear: 2023\n Conference: ESORICS Workshops (1)\n Relevance: 0.771\nID: conf/esorics/AsareBKY23"
+        }
+      ],
+      "answer": "Here are some papers on federated learning and privacy published in 2023:\n\n1. **Privacy-Preserving and Reliable Distributed Federated Learning.**  \n   Conference: ICA3PP  \n   ID: [conf/ica3pp/DongZX23](https://dblp.org/rec/conf/ica3pp/DongZX23)\n\n2. **A Federated Learning Methodology for Preserving Privacy in Healthcare Systems.**  \n   Conference: IBICA  \n   ID: [conf/ibica/SwethaS23](https://dblp.org/rec/conf/ibica/SwethaS23)\n\n3. **FedCMK: An Efficient Privacy-Preserving Federated Learning Framework.**  \n   Conference: AIS&P  \n   ID: [conf/aisp/LuML23](https://dblp.org/rec/conf/aisp/LuML23)\n\n4. **Local Distribution Privacy in Federated Learning.**  \n   Conference: IDC  \n   ID: [conf/idc/StelldingerI23](https://dblp.org/rec/conf/idc/StelldingerI23)\n\n5. **AddShare: A Privacy-Preserving Approach for Federated Learning.**  \n   Conference: ESORICS Workshops  \n   ID: [conf/esorics/AsareBKY23](https://dblp.org/rec/conf/esorics/AsareBKY23)\n\nIf you would like more information about any specific paper, please let me know!"
+    },
+    {
+      "id": "explore_paper",
+      "title": "Paper context from the knowledge graph",
+      "about": "Authors, citation network, venue and collaborators from Neo4j (12.8M papers).",
+      "query": "Tell me about paper reference/crc/TaheriZ05",
+      "seconds": 58.2,
+      "tool_calls": [
+        {
+          "tool": "kg__summarize_paper",
+          "args": {
+            "paper_id": "reference/crc/TaheriZ05",
+            "detail_level": "medium"
+          },
+          "seconds": 49.5,
+          "result": " **Summary: An Overview of Neural Networks Models.**\n============================================================\nBased on the title \"An Overview of Neural Networks Models\" and the authors Javid Taheri and Albert Y. Zomaya, this paper likely explores an overview of neural network models in the field of bioinspired algorithms and applications. The venue suggests a focus on bio-inspired computing, and the citation count indicates that the paper has been cited 1 times, suggesting it is highly relevant to the field. However, the abstract is missing, so the specific contributions cannot be confirmed.\n\n------------------------------------------------------------\nAbstract missing -- inferred from title + metadata only(no neighbour papers found)\nAuthors: Javid Taheri, Albert Y. Zomaya\nCited by 0 papers| cites 1\nPaper ID: `reference/crc/TaheriZ05`\n\n Next: `explore_paper('reference/crc/TaheriZ05')` for full context,or `schedule_reading('reference/crc/TaheriZ05',...)` to plan reading."
+        },
+        {
+          "tool": "kg__explore_paper",
+          "args": {
+            "paper_id": "reference/crc/TaheriZ05"
+          },
+          "seconds": 0.21,
+          "result": " **An Overview of Neural Networks Models.**\n============================================================\n Year: 2005\n Type: incollection\n Authors: Javid Taheri, Albert Y. Zomaya\n Venue: Handbook of Bioinspired Algorithms and Applications\n\n **Author Profiles:**\n  • Javid Taheri: 194 papers, 29 citations\n  • Albert Y. Zomaya: 1106 papers, 2950 citations\n\n **Citation Network:**\n  • Cited by 0 papers\n  • Cites 1 papers\n\n  **Key papers this work cites:**\n    - Handbook of Bioinspired Algorithms and Applications. (2005)\n\n **Venue Context:**\n  • Handbook of Bioinspired Algorithms and Applications: 35 total papers\n\n **Frequent Collaborators:**\n  • Albert Y. Zomaya (112 shared papers)\n  • Andreas Kassler (20 shared papers)\n  • Zahir Tari (15 shared papers)\n  • Nikzad Babaii Rizvandi (15 shared papers)\n  • Shuiguang Deng (13 shared papers)\n\n **Related Authors (same venue):**\n  • El-Ghazali Talbi\n  • Enrique Alba 0001\n  • Jurij Silc\n  • Xin-She Yang 0001\n  • Nouredine Melab"
+        }
+      ],
+      "answer": "The paper titled **\"An Overview of Neural Networks Models\"** was authored by **Javid Taheri** and **Albert Y. Zomaya** and published in 2005 as part of the **Handbook of Bioinspired Algorithms and Applications**. Here are some key details:\n\n- **Authors**: Javid Taheri, Albert Y. Zomaya\n- **Year**: 2005\n- **Type**: Incollection\n- **Venue**: Handbook of Bioinspired Algorithms and Applications\n- **Citation Count**: The paper has been cited 1 time and cites 1 paper itself.\n\n### Author Profiles:\n- **Javid Taheri**: 194 papers, 29 citations\n- **Albert Y. Zomaya**: 1106 papers, 2950 citations\n\n### Citation Network:\n- Cited by 0 papers\n- Cites 1 paper (the Handbook of Bioinspired Algorithms and Applications)\n\n### Frequent Collaborators:\n- Albert Y. Zomaya (112 shared papers)\n- Andreas Kassler (20 shared papers)\n- Zahir Tari (15 shared papers)\n- Nikzad Babaii Rizvandi (15 shared papers)\n- Shuiguang Deng (13 shared papers)\n\n### Summary:\nThe paper likely provides an overview of neural network models, focusing on their applications in bioinspired computing. However, the abstract is missing, so specific contributions and insights from the paper cannot be confirmed.\n\nIf you would like to read this paper or need more information, please let me know!"
+    },
+    {
+      "id": "explore_author",
+      "title": "Author profile from the knowledge graph",
+      "about": "Publication count, citations, active years, top venues and collaborators.",
+      "query": "Who is Albert Y. Zomaya? Show his research profile.",
+      "seconds": 15.2,
+      "tool_calls": [
+        {
+          "tool": "kg__explore_author",
+          "args": {
+            "author_name": "Albert Y. Zomaya"
+          },
+          "seconds": 0.1,
+          "result": " **Albert Y. Zomaya**\n============================================================\n Total papers: 1,106\n Citations received: 2,950\n Active years: 1990 - 2026\n️ Top venues: MOBIWAC, Handbook of Nature-Inspired and Innovative Computing, Grid Computing for Bioinformatics and Computational Biology, Algorithms and Protocols for Wireless Sensor Networks, Management of Cyber Physical Objects in the Future Internet of Things\n\n **Recent Papers (10):**\n  1. DAHFF: Joint Device Selection and Bandwidth Allocation for Efficient Hierarchical Federated Learning. (2026)\n  ID: `journals/tcc/XiongLZLZ26`\n  2. Inference Service Fidelity Maximization in DT-Assisted Edge Computing. (2026)\n  ID: `journals/tmc/LiWLJZ26`\n  3. Optimal schedule for periodic jobs with discretely controllable processing times on two machines. (2026)\n  ID: `journals/jpdc/WangBWYZ26`\n  4. Toward Personalized Federated Meta-Learning With Constrained Hypernetwork on Non-IID Data. (2026)\n  ID: `journals/tc/WuWLYSYKZ26`\n  5. SHIELD: An Auto-Healing Agentic Defense Framework for LLM Resource Exhaustion Attacks. (2026)\n  ID: `journals/corr/abs-2601-19174`\n  6. Device Type Classification Using WiFi Probe Requests: From Signals to Insights. (2026)\n  ID: `journals/tmc/BogahawattaKSTMKSZ26`\n  7. HiRL: Hierarchical Reinforcement Learning for Coordinated Resource Management in Heterogeneous Edge Computing. (2026)\n  ID: `journals/corr/abs-2605-10443`\n  8. The Evolution of Decentralized Systems: From Gray's Framework to Blockchain and Beyond. (2026)\n  ID: `journals/corr/abs-2603-23819`\n  9. Counterfactual Causal Inference of Biomedical Signals: Unveiling Causal EEG Patterns for ASD Evaluation. (2026)\n  ID: `journals/tai/WangZCZRCG26`\n  10. Lightweight Quantum-Resistant Blockchain-Based Key Agreement Scheme for IoV Communications. (2026)\n  ID: `journals/ojcs/ShanmugamSLMAMZ26`\n\n **Frequent Collaborators (10):**\n  • Javid Taheri (112 shared papers)\n  • Wei Li 0058 (106 shared papers)\n  • Young Choon Lee (91 shared papers)\n  • Rajiv Ranjan 0001 (80 shared papers)\n  • Zahir Tari (68 shared papers)\n  • Lizhe Wang 0001 (63 shared papers)\n  • Bing Bing Zhou (59 shared papers)\n  • Stephan Olariu (40 shared papers)\n  • Chen Wang 0008 (39 shared papers)\n  • Flvia Coimbra Delicato (38 shared papers)"
+        }
+      ],
+      "answer": "**Albert Y. Zomaya** is a prolific researcher with a total of **1,106 papers** published and **2,950 citations** received. His active years span from **1990 to 2026**. He is notably associated with top venues such as:\n\n- MOBIWAC\n- Handbook of Nature-Inspired and Innovative Computing\n- Grid Computing for Bioinformatics and Computational Biology\n- Algorithms and Protocols for Wireless Sensor Networks\n- Management of Cyber Physical Objects in the Future Internet of Things\n\n### Recent Papers\nHere are some of his recent publications from 2026:\n\n1. **DAHFF: Joint Device Selection and Bandwidth Allocation for Efficient Hierarchical Federated Learning.**  \n   ID: `journals/tcc/XiongLZLZ26`\n\n2. **Inference Service Fidelity Maximization in DT-Assisted Edge Computing.**  \n   ID: `journals/tmc/LiWLJZ26`\n\n3. **Optimal schedule for periodic jobs with discretely controllable processing times on two machines.**  \n   ID: `journals/jpdc/WangBWYZ26`\n\n4. **Toward Personalized Federated Meta-Learning With Constrained Hypernetwork on Non-IID Data.**  \n   ID: `journals/tc/WuWLYSYKZ26`\n\n5. **SHIELD: An Auto-Healing Agentic Defense Framework for LLM Resource Exhaustion Attacks.**  \n   ID: `journals/corr/abs-2601-19174`\n\n6. **Device Type Classification Using WiFi Probe Requests: From Signals to Insights.**  \n   ID: `journals/tmc/BogahawattaKSTMKSZ26`\n\n7. **HiRL: Hierarchical Reinforcement Learning for Coordinated Resource Management in Heterogeneous Edge Computing.**  \n   ID: `journals/corr/abs-2605-10443`\n\n8. **The Evolution of Decentralized Systems: From Gray's Framework to Blockchain and Beyond.**  \n   ID: `journals/corr/abs-2603-23819`\n\n9. **Counterfactual Causal Inference of Biomedical Signals: Unveiling Causal EEG Patterns for ASD Evaluation.**  \n   ID: `journals/tai/WangZCZRCG26`\n\n10. **Lightweight Quantum-Resistant Blockchain-Based Key Agreement Scheme for IoV Communications.**  \n    ID: `journals/ojcs/ShanmugamSLMAMZ26`\n\n### Frequent Collaborators\nAlbert Y. Zomaya frequently collaborates with several researchers, including:\n\n- **Javid Taheri** (112 shared papers)\n- **Wei Li** (106 shared papers)\n- **Young Choon Lee** (91 shared papers)\n- **Rajiv Ranjan** (80 shared papers)\n- **Zahir Tari** (68 shared papers)\n- **Lizhe Wang** (63 shared papers)\n- **Bing Bing Zhou** (59 shared papers)\n- **Stephan Olariu** (40 shared papers)\n- **Chen Wang** (39 shared papers)\n- **Flvia Coimbra Delicato** (38 shared papers)\n\nIf you need more specific information about any of his papers or research topics, feel free to ask!"
+    },
+    {
+      "id": "summarize_paper",
+      "title": "Grounded summary with provenance",
+      "about": "Three-tier summarizer; the footer states what the summary is based on.",
+      "query": "Summarize paper reference/crc/TaheriZ05",
+      "seconds": 41.2,
+      "tool_calls": [
+        {
+          "tool": "kg__summarize_paper",
+          "args": {
+            "paper_id": "reference/crc/TaheriZ05"
+          },
+          "seconds": 35.61,
+          "result": " **Summary: An Overview of Neural Networks Models.**\n============================================================\nBased on the title \"An Overview of Neural Networks Models\" and the authors Javid Taheri and Albert Y. Zomaya, this paper likely explores a comprehensive overview of neural network models in the field of artificial intelligence or machine learning. The knowledge graph suggests that it was published in the Handbook of Bioinspired Algorithms and Applications, indicating its relevance to bio-inspired computing methods. However, without an abstract available, the specific contributions cannot be confirmed.\n\n------------------------------------------------------------\nAbstract missing -- inferred from title + metadata only (no neighbour papers found)\nAuthors: Javid Taheri, Albert Y. Zomaya\nCited by 0 papers | cites 1\nPaper ID: `reference/crc/TaheriZ05`\n\n Next: `explore_paper('reference/crc/TaheriZ05')` for full context, or `schedule_reading('reference/crc/TaheriZ05',...)` to plan reading."
+        }
+      ],
+      "answer": "The paper titled **\"An Overview of Neural Networks Models\"** by Javid Taheri and Albert Y. Zomaya provides a comprehensive overview of neural network models within the context of artificial intelligence or machine learning. It is published in the Handbook of Bioinspired Algorithms and Applications, highlighting its relevance to bio-inspired computing methods. However, the specific contributions of the paper cannot be confirmed as the abstract is missing.\n\nIf you would like to explore the paper further or schedule a reading session, please let me know!"
+    },
+    {
+      "id": "summarize_enriched",
+      "title": "Summary from an abstract fetched by the enrichment loop",
+      "about": "DBLP has no abstracts; this one was fetched once from OpenAlex (free) and cached in Neo4j.",
+      "query": "Summarize paper journals/tcc/XiongLZLZ26",
+      "seconds": 39.4,
+      "tool_calls": [
+        {
+          "tool": "kg__summarize_paper",
+          "args": {
+            "paper_id": "journals/tcc/XiongLZLZ26",
+            "detail_level": "medium"
+          },
+          "seconds": 30.72,
+          "result": " **Summary: DAHFF: Joint Device Selection and Bandwidth Allocation for Efficient Hierarchical Federated Learning.**\n============================================================\nThe paper titled \"DAHFF: Joint Device Selection and Bandwidth Allocation for Efficient Hierarchical Federated Learning\" (2026) addresses a critical challenge in federated learning, where communication overhead is significantly reduced by migrating model aggregation from cloud to edge servers through hierarchical federated edge learning (HFEL). This approach leverages the computational capabilities of edge devices to accelerate training without compromising privacy. However, it faces limitations due to end-devices' limited computational resources and network conditions.\n\nTo overcome these constraints, the authors propose DAHFF, a Diversity-Aware Hierarchical Fast Federated Learning framework. It comprises two main components: Virtual Queue-based Device Selection (VQ-DSS) for selecting participating devices based on their diversity, ensuring better model quality; and Binary Search-based Bandwidth Allocation (BS-BA) for allocating bandwidth to selected devices optimally. Extensive experiments on various deep learning models demonstrate that DAHFF can average speed up the training performance by 2.07 times compared to traditional methods.\n\nThis contribution is significant because it addresses a key bottleneck in federated learning, particularly in terms of communication overhead and model diversity. By addressing these issues through efficient device selection and bandwidth allocation strategies, DAHFF not only enhances the practicality of federated learning but also improves the overall performance and quality of trained models.\n\n------------------------------------------------------------\nBased on abstract + metadata\nAuthors: Ruoyan Xiong, Peng Li 0017, Deze Zeng\nCited by 0 papers | cites 0\nPaper ID: `journals/tcc/XiongLZLZ26`\n\n Next: `explore_paper('journals/tcc/XiongLZLZ26')` for full context, or `schedule_reading('journals/tcc/XiongLZLZ26',...)` to plan reading."
+        }
+      ],
+      "answer": "The paper titled **\"DAHFF: Joint Device Selection and Bandwidth Allocation for Efficient Hierarchical Federated Learning\"** (2026) addresses a significant challenge in federated learning by reducing communication overhead through the migration of model aggregation from cloud to edge servers via hierarchical federated edge learning (HFEL). This method utilizes the computational power of edge devices to accelerate training while maintaining privacy. However, it encounters limitations due to the restricted computational resources of end-devices and varying network conditions.\n\nTo tackle these challenges, the authors introduce DAHFF, a Diversity-Aware Hierarchical Fast Federated Learning framework, which consists of two main components: \n1. **Virtual Queue-based Device Selection (VQ-DSS)** - selects participating devices based on their diversity to enhance model quality.\n2. **Binary Search-based Bandwidth Allocation (BS-BA)** - optimally allocates bandwidth to the selected devices.\n\nExtensive experiments with various deep learning models show that DAHFF can improve training performance by an average of 2.07 times compared to traditional methods. This work is crucial as it addresses key bottlenecks in federated learning related to communication overhead and model diversity, thereby enhancing both the practicality and performance of federated learning systems.\n\nIf you need more detailed information or would like to schedule a reading session for this paper, please let me know!"
+    },
+    {
+      "id": "schedule_reading",
+      "title": "Scheduling a reading session (calendar)",
+      "about": "The agent resolves the paper title and a relative date, then books it.",
+      "query": "Schedule a reading session for paper reference/crc/TaheriZ05 tomorrow at 10:00",
+      "seconds": 6.1,
+      "tool_calls": [
+        {
+          "tool": "kg__explore_paper",
+          "args": {
+            "paper_id": "reference/crc/TaheriZ05"
+          },
+          "seconds": 0.17,
+          "result": " **An Overview of Neural Networks Models.**\n============================================================\n Year: 2005\n Type: incollection\n Authors: Javid Taheri, Albert Y. Zomaya\n Venue: Handbook of Bioinspired Algorithms and Applications\n\n **Author Profiles:**\n  • Javid Taheri: 194 papers, 29 citations\n  • Albert Y. Zomaya: 1106 papers, 2950 citations\n\n **Citation Network:**\n  • Cited by 0 papers\n  • Cites 1 papers\n\n  **Key papers this work cites:**\n    - Handbook of Bioinspired Algorithms and Applications. (2005)\n\n **Venue Context:**\n  • Handbook of Bioinspired Algorithms and Applications: 35 total papers\n\n **Frequent Collaborators:**\n  • Albert Y. Zomaya (112 shared papers)\n  • Andreas Kassler (20 shared papers)\n  • Zahir Tari (15 shared papers)\n  • Nikzad Babaii Rizvandi (15 shared papers)\n  • Shuiguang Deng (13 shared papers)\n\n **Related Authors (same venue):**\n  • El-Ghazali Talbi\n  • Enrique Alba 0001\n  • Jurij Silc\n  • Xin-She Yang 0001\n  • Nouredine Melab"
+        },
+        {
+          "tool": "calendar__schedule_reading",
+          "args": {
+            "paper_id": "reference/crc/TaheriZ05",
+            "paper_title": "An Overview of Neural Networks Models.",
+            "date": "2026-12-16",
+            "time": "10:00"
+          },
+          "seconds": 0.03,
+          "result": "**Reading Session Scheduled!**\n========================================\nPaper: An Overview of Neural Networks Models.\nDate: 2026-12-16\nTime: 10:00\nEvent ID: 1\n\n**Reading Tips:**\n1. Read the abstract first\n2. Focus on methodology\n3. Note key findings\n4. Write follow-up questions"
+        }
+      ],
+      "answer": "I have scheduled your reading session for the paper **\"An Overview of Neural Networks Models.\"** on **December 16, 2026, at 10:00 AM**. If you need to make any changes, just let me know!"
+    },
+    {
+      "id": "reading_schedule",
+      "title": "Reading the schedule back",
+      "about": "Calendar lookup by date.",
+      "query": "What is on my reading schedule for 2026-12-16?",
+      "seconds": 2.6,
+      "tool_calls": [
+        {
+          "tool": "calendar__get_reading_schedule",
+          "args": {
+            "date": "2026-12-16"
+          },
+          "seconds": 0.01,
+          "result": "**Reading Schedule for 2026-12-16**\n========================================\n10:00 [scheduled] An Overview of Neural Networks Models.\n\nTotal: 1 session(s)"
+        }
+      ],
+      "answer": "On your reading schedule for 2026-12-16, you have one session:\n\n- **10:00** - *An Overview of Neural Networks Models* (scheduled)"
+    },
+    {
+      "id": "negative_title",
+      "title": "Hallucination check: fabricated title",
+      "about": "The paper does not exist; the agent should say so instead of inventing one.",
+      "query": "Summarize the paper titled \"Quantum Teleportation of Coffee Mugs\".",
+      "seconds": 6.4,
+      "tool_calls": [
+        {
+          "tool": "rag__search_papers",
+          "args": {
+            "query": "Quantum Teleportation of Coffee Mugs"
+          },
+          "seconds": 0.39,
+          "result": "Serach Results for: 'Quantum Teleportation of Coffee Mugs'\nFound 5 papers\n==================================================\n\n1.**Teleportation of Quantum States.**\nYear: 2016\n Conference: Encyclopedia of Algorithms\n Relevance: 0.699\nID: reference/algo/AnshuDJM16\n\n2.**Quantum Teleportation Using a Genuinely Classical Communication Channel Must Fail.**\nYear: 2024\n Conference: QCE\n Relevance: 0.677\nID: conf/qce/ViolarisRB24\n\n3.**Teleportation of Quantum States.**\nYear: 2008\n Conference: Encyclopedia of Algorithms\n Relevance: 0.666\nID: reference/algo/Jain08\n\n4.**Key Generation and Identity Verification using Quantum Teleportation.**\nYear: 2023\n Conference: QuNet@SIGCOMM\n Relevance: 0.665\nID: conf/sigcomm/GaoZ23\n\n5.**Decentralized Framework for Teleportation in Quantum Core Interconnects.**\nYear: 2025\n Conference: ISVLSI\n Relevance: 0.662\nID: conf/isvlsi/SuanceGPJ25"
+        },
+        {
+          "tool": "rag__search_papers",
+          "args": {
+            "query": "Quantum Teleportation",
+            "limit": 5
+          },
+          "seconds": 0.23,
+          "result": "Serach Results for: 'Quantum Teleportation'\nFound 5 papers\n==================================================\n\n1.**Teleportation of Quantum States.**\nYear: 2016\n Conference: Encyclopedia of Algorithms\n Relevance: 0.835\nID: reference/algo/AnshuDJM16\n\n2.**Quantum Teleportation Using a Genuinely Classical Communication Channel Must Fail.**\nYear: 2024\n Conference: QCE\n Relevance: 0.792\nID: conf/qce/ViolarisRB24\n\n3.**Key Generation and Identity Verification using Quantum Teleportation.**\nYear: 2023\n Conference: QuNet@SIGCOMM\n Relevance: 0.765\nID: conf/sigcomm/GaoZ23\n\n4.**Scheduling Quantum Teleportation with Noisy Memories.**\nYear: 2022\n Conference: QCE\n Relevance: 0.761\nID: conf/qce/ChandraDT22\n\n5.**Decentralized Framework for Teleportation in Quantum Core Interconnects.**\nYear: 2025\n Conference: ISVLSI\n Relevance: 0.752\nID: conf/isvlsi/SuanceGPJ25"
+        }
+      ],
+      "answer": "I couldn't find a paper specifically titled \"Quantum Teleportation of Coffee Mugs.\" It may not exist in the database or could be under a different title. If you have any other papers or topics in mind, feel free to ask!"
+    },
+    {
+      "id": "negative_id",
+      "title": "Hallucination check: fabricated paper ID",
+      "about": "Unknown ID; the KG returns not-found and the agent reports it.",
+      "query": "Summarize paper fake/nonexistent/2099/001",
+      "seconds": 3.0,
+      "tool_calls": [
+        {
+          "tool": "kg__explore_paper",
+          "args": {
+            "paper_id": "fake/nonexistent/2099/001"
+          },
+          "seconds": 0.01,
+          "result": " Paper not found: `fake/nonexistent/2099/001`\n\nTip: Use `search_papers` to find valid paper IDs first."
+        }
+      ],
+      "answer": "The paper with ID `fake/nonexistent/2099/001` was not found in the database. If you're looking for specific research topics or papers, please provide a different query or topic, and I can help you find relevant papers."
+    }
+  ]
+}
