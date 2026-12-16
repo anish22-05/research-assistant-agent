@@ -1,0 +1,72 @@
+<h2 class="text-lg font-semibold text-gray-700 mb-2">Today's Readings</h2>
+<p class="text-xs text-gray-500 mb-4">{{ today_label }}</p>
+
+{% if not events %}
+<p class="text-sm text-gray-400">Nothing scheduled for today.</p>
+{% else %}
+<div class="space-y-3">
+    {% for e in events %}
+    <div class="border border-gray-200 rounded-lg p-3 fade-in relative">
+        <button
+            class="absolute top-2 right-2 text-gray-400 hover:text-red-600 text-lg leading-none"
+            title="Dismiss"
+            hx-patch="/calendar/{{ e.id }}/dismiss"
+            hx-target="#today-list"
+            hx-swap="innerHTML">×</button>
+
+        <div class="font-semibold text-gray-800 text-sm pr-6">
+            {{ e.paper_title or e.title }}
+        </div>
+
+        {% if e.authors %}
+        <div class="text-xs text-gray-600 mt-1">
+            {{ e.authors|join(', ') }}
+        </div>
+        {% elif e.paper_id %}
+        <div class="text-xs text-gray-400 mt-1">Authors not found for {{ e.paper_id }}</div>
+        {% endif %}
+
+        {% if e.time %}
+        <div class="text-xs text-blue-600 mt-1">🕒 {{ e.time }}</div>
+        {% endif %}
+
+        <div class="flex gap-2 mt-2">
+            <!-- Mark done -->
+            <button class="text-xs px-2 py-1 rounded bg-green-100 text-green-700 hover:bg-green-200"
+                    hx-patch="/calendar/{{ e.id }}/status?status=done"
+                    hx-target="#today-list" hx-swap="innerHTML">
+                ✓ Done
+            </button>
+
+            <!-- Reschedule (simple prompt, no modal yet) -->
+            <button class="text-xs px-2 py-1 rounded bg-blue-100 text-blue-700 hover:bg-blue-200"
+                    onclick="reschedulePrompt({{ e.id }})">
+                ↻ Reschedule
+            </button>
+
+            <!-- Delete -->
+            <button class="text-xs px-2 py-1 rounded bg-red-100 text-red-700 hover:bg-red-200"
+                    hx-delete="/calendar/{{ e.id }}"
+                    hx-target="#today-list" hx-swap="innerHTML"
+                    hx-confirm="Delete this reading session?">
+                🗑 Delete
+            </button>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+function reschedulePrompt(eventId) {
+    const date = prompt("New date (YYYY-MM-DD):",
+        new Date().toISOString().slice(0, 10));
+    if (!date) return;
+    const time = prompt("New time (HH:MM, or leave blank):", "") || "";
+    htmx.ajax('PATCH', `/calendar/${eventId}/reschedule`, {
+        target: '#today-list',
+        swap: 'innerHTML',
+        values: { date, time }
+    });
+}
+</script>
+{% endif %}

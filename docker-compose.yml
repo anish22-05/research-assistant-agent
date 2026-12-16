@@ -1,0 +1,28 @@
+# docker-compose.yml
+# Note: No 'version:' field — Docker Compose v2 doesn't need it.
+services:
+  chromadb:
+    # Pin to a specific stable version (not 'latest')
+    image: chromadb/chroma:1.5.8
+    container_name: reserch_chromadb
+    restart: unless-stopped
+    ports:
+      - "8001:8000"
+    
+    # For ChromaDB 1.x images, data lives at /data
+    volumes:
+      - ./chroma_db:/data
+    
+    # Minimal environment — no IS_PERSISTENT (deprecated in 1.x)
+    environment:
+      - ANONYMIZED_TELEMETRY=FALSE
+    
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v2/heartbeat"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+      
+
+

@@ -1,0 +1,20 @@
+{# The agent answers in Markdown. Render it client-side with marked, sanitized by
+   DOMPurify (answers include LLM output and database text, so never inject raw
+   HTML). Falls back to plain text if the CDN scripts failed to load. #}
+<div class="prose prose-sm max-w-none text-gray-800" id="answer" data-md="{{ answer }}"></div>
+<script>
+(function () {
+    var el = document.getElementById("answer");
+    var md = el.dataset.md || "";
+    if (window.marked && window.DOMPurify) {
+        el.innerHTML = DOMPurify.sanitize(marked.parse(md, { gfm: true, breaks: true }));
+        el.querySelectorAll("a").forEach(function (a) {
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+        });
+    } else {
+        el.textContent = md;
+        el.classList.add("whitespace-pre-wrap");
+    }
+})();
+</script>

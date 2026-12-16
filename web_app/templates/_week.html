@@ -1,0 +1,14 @@
+<div class="calendar-grid">
+    {% for d in days %}
+    <div class="calendar-day {% if d.is_today %}today{% else %}bg-gray-100 text-gray-700{% endif %}">
+        <div class="text-xs">{{ d.weekday }}</div>
+        <div class="text-xl">{{ d.daynum }}</div>
+        {% if d.events %}
+        <div class="count">{{ d.events|length }} reading{{ 's' if d.events|length != 1 else '' }}</div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+<p class="text-xs text-gray-400 mt-3 text-center">
+    Week of {{ days[0].date.strftime('%d %b %Y') }} – {{ days[6].date.strftime('%d %b %Y') }}
+</p>

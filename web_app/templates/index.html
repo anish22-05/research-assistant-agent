@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Assistant</title>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+    <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <style>
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.35rem; }
+        .calendar-day { padding: 0.5rem 0.15rem; text-align: center; border-radius: 0.5rem; min-width: 0; }
+        .calendar-day.today { background: #2563eb; color: white; font-weight: 700; }
+        .calendar-day .count { font-size: 0.65rem; color: #1e40af; }
+        .calendar-day.today .count { color: #dbeafe; }
+        /* Tailwind typography wraps inline code in literal backticks; paper IDs look cleaner without them. */
+        .prose code::before, .prose code::after { content: none; }
+        .prose code { background: #f3f4f6; padding: 0.1rem 0.3rem; border-radius: 0.25rem; font-weight: 500; }
+        .fade-in { animation: fadein 0.15s ease-out; }
+        @keyframes fadein { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+<div class="container mx-auto px-4 py-8 max-w-6xl">
+    <header class="text-center mb-8">
+        <h1 class="text-4xl font-bold text-gray-800 mb-2">Research Assistant</h1>
+        <p class="text-gray-600">Search papers, explore authors, and schedule reading.</p>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Left: Search -->
+        <div class="md:col-span-2">
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <form hx-post="/ask" hx-target="#results" hx-indicator="#spinner">
+                    <div class="flex gap-2">
+                        <input type="text" name="query"
+                               placeholder="e.g., computer vision papers, or 'Who is Ashish Vaswani?'"
+                               class="flex-1 border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                               required>
+                        <button type="submit"
+                                class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                            Search
+                        </button>
+                    </div>
+                    <div id="spinner" class="htmx-indicator text-center mt-2 text-gray-500">
+                        Thinking...
+                    </div>
+                </form>
+            </div>
+            <div id="results" class="bg-white rounded-lg shadow-md p-6">
+                <p class="text-gray-500 text-center">Your results will appear here.</p>
+            </div>
+        </div>
+
+        <!-- Right: Calendar -->
+        <div class="md:col-span-1">
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-lg font-semibold text-gray-700">This Week</h2>
+                    <button class="text-xs text-blue-600 hover:underline"
+                            hx-get="/calendar/week" hx-target="#week-grid">⟳ Refresh</button>
+                </div>
+                <!-- Dynamic week: loads once, refreshes every 60s -->
+                <div id="week-grid"
+                     hx-get="/calendar/week"
+                     hx-trigger="load, every 60s"
+                     hx-swap="innerHTML">
+                    <p class="text-xs text-gray-400">Loading…</p>
+                </div>
+            </div>
+
+            <!-- Today's readings panel — below the calendar -->
+            <div id="today-panel" class="bg-white rounded-lg shadow-md p-6">
+                <div id="today-list"
+                     hx-get="/calendar/today"
+                     hx-trigger="load, every 30s"
+                     hx-swap="innerHTML">
+                    <p class="text-xs text-gray-400">Loading today's readings…</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
